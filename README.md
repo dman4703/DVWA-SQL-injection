@@ -6,6 +6,8 @@
 - DVWA was installed via docker: `cd DVWA/ && docker-compose up -d`; this also started the application at `http://localhost:4280`.
 - In the web application, the database was initialized.
 
+![alt text](./Lab_Documentation/pics/initial.png)
+
 ## Completed Labs
 
 1. [SQL Injection](./Lab_Documentation/SQL_Injection.md)

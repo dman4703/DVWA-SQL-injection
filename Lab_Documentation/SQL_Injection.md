@@ -10,11 +10,9 @@ A SQL injection (SQLi) attack consists of insertion or “injection” of a SQL 
 - Verified that the `display_errors` PHP configuration was `On`.
 - Set the security level to **Low**.
 
-![dvwa sql injection landing page](pics/initial.png)
-
 ## Security Level: Low
 
-![shows result of submitting 1 on the form](pics/lowSec_1.png)
+![shows result of submitting 1 on the form](pics/sqli_lowSec_1.png)
 
 Entering a number 1 through 5 into the field displays the first and last name of a user. The website logic is likely pasteing the input into an sql query - something along the lines of
 
@@ -30,7 +28,7 @@ Fatal error: Uncaught mysqli_sql_exception: You have an error in your SQL syntax
 
 Indeed, the entire table can be dumped by inputting `' OR 1=1#` (where `#` comments out the last apostrophe to avoid syntax errors):
 
-![alt text](pics/lowSec_2.png)
+![alt text](pics/sqli_lowSec_2.png)
 
 To actually exploit this vulnerability, the `UNION` operator can be used to combine the results of the original query (the one searching for User IDs) with the results of a new query. For this to work, the injected query must return the same number of columns as the original query and the data types must be compatible. Injecting `1' ORDER BY 3#` results in an error, so the number of columns is 2.
 
@@ -44,7 +42,7 @@ To steal passwords, the table names are needed. In MySQL, there is a master map 
 1' UNION SELECT table_name, null FROM information_schema.tables WHERE table_schema = 'dvwa'#
 ```
 
-![alt text](pics/lowSec_3.png)
+![alt text](pics/sqli_lowSec_3.png)
 
 Now the columns inside users must be determined.
 
@@ -52,7 +50,7 @@ Now the columns inside users must be determined.
 1' UNION SELECT column_name, null FROM information_schema.columns WHERE table_name = 'users'#
 ```
 
-![alt text](pics/lowSec4.png)
+![alt text](pics/sqli_lowSec4.png)
 
 This gives the hashed passwords:
 
@@ -60,7 +58,7 @@ This gives the hashed passwords:
 1' UNION SELECT user, password FROM users#
 ```
 
-![alt text](pics/lowSec5.png)
+![alt text](pics/sqli_lowSec5.png)
 
 The passwords are hashed. By passing a text file of the password to John the Ripper, the passwords can be cracked. Here, `rockyou.txt` is a dictionary of common passwords.
 
@@ -90,15 +88,15 @@ Session completed.
 
 The medium level replaces text box has been replaced with a pre-defined dropdown list.
 
-![alt text](pics/medSec_1.png)
+![alt text](pics/sqli_medSec_1.png)
 
 Intercepting the traffic with Burp shows that the payload is in the body:
 
-![alt text](pics/medSec_2.png)
+![alt text](pics/sqli_medSec_2.png)
 
 So we try modifying the payload. The same `1' UNION SELECT user, password FROM users#` command results in an error, which likely indicates there is some input sanitization being done. Removing the apostrophe (so the command is now `1 UNION SELECT user, password FROM users#`) is successful:
 
-![alt text](pics/medSec_3.png)
+![alt text](pics/sqli_medSec_3.png)
 
 Looking at the source code, this successful because of a misapplied function.
 
@@ -112,7 +110,7 @@ Since `$id` is not surrounded by quotes, `mysqli_real_escape_string` does not se
 
 The high level opens a popup. Inputting `1' UNION SELECT user, password FROM users#` results in a successful injection.
 
-![alt text](pics/highSec_1.png)
+![alt text](pics/sqli_highSec_1.png)
 
 The high security level was porbably intending to stop automated tools from sql injection by 'hiding' the response, because submitting the popup does not change the response. A Second-Order Injection will still succeed.
 
