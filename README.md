@@ -8,4 +8,4 @@
 
 ## Completed Labs
 
-1. [SQL Injection](./SQL_Injection.md)
+1. [SQL Injection](./Lab_Documentation/SQL_Injection.md)
