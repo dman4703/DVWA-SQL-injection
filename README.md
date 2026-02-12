@@ -11,3 +11,4 @@
 ## Completed Labs
 
 1. [SQL Injection](./Lab_Documentation/SQL_Injection.md)
+2. [Blind SQL Injection](./Lab_Documentation/Blind_SQL_Injection.md)
