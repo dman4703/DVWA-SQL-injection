@@ -1,4 +1,4 @@
-# DVWA - SQL Injection
+# DVWA - Blind SQL Injection
 
 This lab is the exact same as [SQL Injection](./SQL_Injection.md), except that the application doesn't return database errors or data directly. 
 
