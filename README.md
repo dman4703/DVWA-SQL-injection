@@ -12,4 +12,5 @@
 
 1. [SQL Injection](./Lab_Documentation/SQL_Injection.md)
 2. [Blind SQL Injection](./Lab_Documentation/Blind_SQL_Injection.md)
-3. [Cryptography](Lab_Documentation/Cryptography.md)
+3. [Cryptography](./Lab_Documentation/Cryptography.md)
+4. [Brute Force](./Lab_Documentation/Brute_Force.md)
