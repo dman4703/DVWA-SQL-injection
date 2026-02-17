@@ -15,3 +15,4 @@
 3. [Cryptography](./Lab_Documentation/Cryptography.md)
 4. [Brute Force](./Lab_Documentation/Brute_Force.md)
 5. [Command Injeciton](./Lab_Documentation/Command_Injection.md)
+6. [Cross Site Request Forgery](./Lab_Documentation/CRSF.md)
