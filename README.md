@@ -16,3 +16,4 @@
 4. [Brute Force](./Lab_Documentation/Brute_Force.md)
 5. [Command Injeciton](./Lab_Documentation/Command_Injection.md)
 6. [Cross Site Request Forgery](./Lab_Documentation/CRSF.md)
+7. [DOM-based XSS](./Lab_Documentation/XSS_DOM.md)
