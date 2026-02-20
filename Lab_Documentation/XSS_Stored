@@ -1,18 +1,35 @@
 # DVWA - XSS (Stored)
 
+"Cross-Site Scripting (XSS)" attacks are a type of injection problem, in which malicious scripts are injected into the otherwise benign and trusted web sites. XSS attacks occur when an attacker uses a web application to send malicious code, generally in the form of a browser side script, to a different end user. Flaws that allow these attacks to succeed are quite widespread and occur anywhere a web application using input from a user in the output, without validating or encoding it. An attacker can use XSS to send a malicious script to an unsuspecting user. The end user's browser has no way to know that the script should not be trusted, and will execute the JavaScript. Because it thinks the script came from a trusted source, the malicious script can access any cookies, session tokens, or other sensitive information retained by your browser and used with that site. These scripts can even rewrite the content of the HTML page. The XSS is stored in the database. The XSS is permanent, until the database is reset or the payload is manually deleted.
 
+Objective: Redirect everyone to a web page of your choosing.
 
 ## Security Level: Low
 
+We are presented with a form containing two fields.
 
+![alt text](pics/xssS_lowSec1.png)
+
+Out of due diligence, we will put a payload, `<script>window.location='https://google.com'</script>`, into the `message` field and see if it works.
+
+In lieu of showing a screenshot of the google home page, we can say that this method works. Since the script is now saved in the datbaase, whenever any user navigates to the 'guestbook' page, they will be redirected to `https://google.com`.
+
+> There is a character limit on the `name` and `message` fields. However, this is simply client-side validation, meaning we can edit the field limits directly to bypass it. One way to automate the process of bypassing character limits is to add `javascript:(function(){ document.querySelectorAll('[maxlength]').forEach(el => el.removeAttribute('maxlength')); })();` as a bookmark - clicking on it will oop through every element on the page and strip away the character limits.
 
 ## Security Level: Medium
 
+Attempting the same method does not work. It seems that `<script>` is being stripped from the inputs.
 
+![alt text](pics/xssS_medSec1.png)
+
+So we will try different tags, starting with `<img src="x" onerror="window.location='https://google.com'">`. We will paste this in both the `name` and `message` fields in case one is more vulnerable than the other.
+
+The `img` exploit is successful - now redirects to `https://google.com`.
 
 ## Security Level: High
 
-
+The same method used in [the medium security level](#security-level-medium) also works here.
 
 ## Security Level: Impossible
 
+Using inbuilt PHP functions (such as [`htmlspecialchars()`](https://www.php.net/manual/en/function.htmlspecialchars.php)), its possible to escape any values which would alter the behaviour of the input.
