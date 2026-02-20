@@ -17,3 +17,5 @@
 5. [Command Injeciton](./Lab_Documentation/Command_Injection.md)
 6. [Cross Site Request Forgery](./Lab_Documentation/CRSF.md)
 7. [DOM-based XSS](./Lab_Documentation/XSS_DOM.md)
+8. [Reflexive XSS](./Lab_Documentation/XSS_Reflected.md)
+9. [Stored XXS](./Lab_Documentation/XSS_Stored)
