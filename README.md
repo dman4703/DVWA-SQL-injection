@@ -20,3 +20,4 @@
 8. [Reflexive XSS](./Lab_Documentation/XSS_Reflected.md)
 9. [Stored XXS](./Lab_Documentation/XSS_Stored)
 10. [File Upload](./Lab_Documentation/File_Upload.md)
+11. [Weak Session IDs](./Lab_Documentation/Weak_Session_IDs.md)
