@@ -19,3 +19,4 @@
 7. [DOM-based XSS](./Lab_Documentation/XSS_DOM.md)
 8. [Reflexive XSS](./Lab_Documentation/XSS_Reflected.md)
 9. [Stored XXS](./Lab_Documentation/XSS_Stored)
+10. [File Upload](./Lab_Documentation/File_Upload.md)
