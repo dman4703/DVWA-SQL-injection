@@ -1,12 +1,14 @@
 # DVWA - Damn Vulnerable Web App
 
+Damn Vulnerable Web Application (DVWA) is a PHP/MySQL web application that is damn vulnerable. Its main goal is to be an aid for security professionals to test their skills and tools in a legal environment, help web developers better understand the processes of securing web applications and to aid both students & teachers to learn about web application security in a controlled class room environment.
+
+The aim of DVWA is to practice some of the most common web vulnerabilities, with various levels of difficultly, with a simple straightforward interface.
+
 ## Initial Setup
 
 - The [DVWA repo](https://github.com/digininja/DVWA) was cloned onto a local machine.
-- DVWA was installed via docker: `cd DVWA/ && docker-compose up -d`; this also started the application at `http://localhost:4280`.
+- DVWA was installed via docker: `cd DVWA/ && docker-compose up -d`.
 - In the web application, the database was initialized.
-
-![alt text](./Lab_Documentation/pics/initial.png)
 
 ## Completed Labs
 
@@ -21,3 +23,4 @@
 9. [Stored XXS](./Lab_Documentation/XSS_Stored)
 10. [File Upload](./Lab_Documentation/File_Upload.md)
 11. [Weak Session IDs](./Lab_Documentation/Weak_Session_IDs.md)
+12. [Insecure CAPTCHA](./Lab_Documentation/Insecure_CAPTCHA.md)
