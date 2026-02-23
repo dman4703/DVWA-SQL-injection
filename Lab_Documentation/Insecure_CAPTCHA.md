@@ -182,7 +182,7 @@ if (
 
 This code introduces a hardcoded backdoor: any request that supplies the magic string `hidd3n_valu3` as the CAPTCHA response and spoofs the `User-Agent` to `reCAPTCHA` will bypass the CAPTCHA check entirely, regardless of whether a real CAPTCHA was solved. Therefore, if we intercept the submission request and set the `User-Agent` parameter to `reCAPTCHA` and the `g-recaptcha-response` value to `hidd3n_valu3`:
 
-``
+```
 POST /vulnerabilities/captcha/ HTTP/1.1
 Host: localhost:4280
 Content-Length: 131
