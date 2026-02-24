@@ -24,9 +24,9 @@ The aim of DVWA is to practice some of the most common web vulnerabilities, with
 10. [File Upload](./Lab_Documentation/File_Upload.md)
 11. [Weak Session IDs](./Lab_Documentation/Weak_Session_IDs.md)
 12. [Insecure CAPTCHA](./Lab_Documentation/Insecure_CAPTCHA.md)
-13. File Inclusion
-14. CSP Bypass
-15. Javascript Attacks
+13. [Javascript Attacks](./Lab_Documentation/Javascript_Attacks.md)
+14. Content Security Policy (CSP) Bypass
+15. File Inclusion
 16. Authorization Bypass
 17. Open HTTP Redirect
 18. API Security
