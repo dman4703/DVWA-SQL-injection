@@ -27,6 +27,6 @@ The aim of DVWA is to practice some of the most common web vulnerabilities, with
 13. [Javascript Attacks](./Lab_Documentation/Javascript_Attacks.md)
 14. Content Security Policy (CSP) Bypass
 15. File Inclusion
-16. Authorization Bypass
+16. [Authorization Bypass](./Lab_Documentation/Authorization_Bypass.md)
 17. Open HTTP Redirect
 18. API Security
